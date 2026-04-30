@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA.KASAS — Vista previa</title>
+<meta name="description" content="OMA.KASAS — Asesoramiento integral inmobiliario · Buenos Aires">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bone:#F4EFE6;--linen:#ECE5D7;--ink:#1B1815;--ink-muted:#5C554C;
+  --terracotta:#B5533D;--olive:#7C8463;--ash:#C8BFB1;
+  --container:78rem;--prose:42rem;
+  --section:5rem;--section-tight:3.5rem;--block:3rem;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'JetBrains Mono','Courier New',monospace;
+  --ease:cubic-bezier(0.2,0.6,0.2,1);
+}
+@media(min-width:768px){:root{--section:7rem;--section-tight:5rem}}
+@media(min-width:1024px){:root{--section:8rem;--section-tight:5rem;--block:3rem}}
+
+html{scroll-padding-top:5rem;font-feature-settings:"ss01","ss02"}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-sans);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;display:flex;flex-direction:column}
+::selection{background:var(--ink);color:var(--bone)}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:400;letter-spacing:-0.02em}
+a{color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+img,svg{display:block;max-width:100%}
+ul,ol{list-style:none}
+p{letter-spacing:0.005em}
+
+/* utilities */
+.container{max-width:var(--container);margin:0 auto;padding:0 1.5rem;width:100%}
+@media(min-width:640px){.container{padding:0 2.5rem}}
+@media(min-width:1024px){.container{padding:0 4rem}}
+.font-display{font-family:var(--font-display)}
+.font-mono{font-family:var(--font-mono)}
+.italic{font-style:italic}
+.text-caption{font-size:.75rem;line-height:1.4;letter-spacing:0.14em;text-transform:uppercase}
+.text-body{font-size:1rem;line-height:1.65}
+.text-body-lg{font-size:1.125rem;line-height:1.6}
+.text-lead{font-size:1.5rem;line-height:1.45;letter-spacing:-0.02em}
+.text-display-sm{font-size:2.5rem;line-height:1.05;letter-spacing:-0.02em}
+.text-display{font-size:2.5rem;line-height:1.05;letter-spacing:-0.02em}
+.text-display-xl{font-size:2.75rem;line-height:0.98;letter-spacing:-0.02em}
+@media(min-width:640px){.text-display{font-size:4rem;line-height:0.98}.text-display-xl{font-size:4.5rem}}
+@media(min-width:768px){.text-display-xl{font-size:5.5rem;line-height:0.95}}
+@media(min-width:1024px){.text-display-xl{font-size:8rem;line-height:0.9}}
+.text-balance{text-wrap:balance}
+.max-w-prose{max-width:var(--prose)}
+
+.color-bone{color:var(--bone)}
+.color-ink-muted{color:var(--ink-muted)}
+.color-terracotta{color:var(--terracotta)}
+.bg-linen{background:var(--linen)}
+.bg-ink{background:var(--ink);color:var(--bone)}
+
+.section-number{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink-muted)}
+.editorial-rule{border-top:1px solid var(--ash)}
+.bone-rule{border-top:1px solid rgba(244,239,230,0.2)}
+
+.link-editorial{
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:100% 1px;
+  background-repeat:no-repeat;
+  background-position:0 100%;
+  transition:background-size 0.4s var(--ease);
+  cursor:pointer
+}
+.link-editorial:hover{background-size:0% 1px}
+
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100}
+.skip-link:focus{position:fixed;top:.75rem;left:.75rem;background:var(--ink);color:var(--bone);padding:.5rem 1rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em}
+
+/* Reveal */
+[data-reveal]{transition:opacity 700ms var(--ease),transform 700ms var(--ease);will-change:opacity,transform}
+[data-reveal="out"]{opacity:0;transform:translateY(8px)}
+[data-reveal="in"]{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(244,239,230,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--ash)}
+.brand-link{display:block}
+.desktop-nav{display:none}
+.desktop-nav ul{display:flex;align-items:center;gap:2rem}
+.desktop-nav a{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-muted);transition:color .3s var(--ease)}
+.desktop-nav a:hover{color:var(--ink)}
+.header-cta{display:none;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em}
+.hamburger{display:flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink)}
+.hamburger-icon{display:flex;flex-direction:column;gap:5px}
+.hamburger-icon span{display:block;height:1.5px;width:1.25rem;background:var(--ink)}
+@media(min-width:768px){
+  .desktop-nav{display:block}
+  .header-cta{display:inline-flex}
+  .hamburger{display:none}
+}
+
+/* BrandMark */
+.brand-mark{display:inline-flex;align-items:center;font-family:var(--font-display);letter-spacing:-0.03em;line-height:1;gap:0.12em}
+.brand-mark.size-sm{font-size:1.125rem}
+.brand-mark.size-lg{font-size:2.5rem}
+.brand-mark.size-hero{font-size:clamp(3.5rem,15vw,13rem);gap:0.06em}
+.brand-mark .enso{height:0.55em;width:0.55em;color:var(--terracotta);flex-shrink:0;margin-top:0.05em}
+.brand-mark.size-hero .enso{height:0.45em;width:0.45em}
+
+/* Section */
+.section{padding:var(--section) 0}
+.section.tone-linen{background:var(--linen)}
+.section.tone-ink{background:var(--ink);color:var(--bone)}
+.section.tone-ink h1,.section.tone-ink h2,.section.tone-ink h3{color:var(--bone)}
+.section-eyebrow{display:flex;align-items:baseline;gap:1.5rem;border-top:1px solid var(--ash);padding-top:1.5rem;margin-bottom:var(--block)}
+.tone-ink .section-eyebrow{border-top-color:rgba(244,239,230,0.2)}
+.tone-ink .section-number{color:rgba(244,239,230,0.55)}
+
+/* Grid 12-col */
+.grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:0 1.5rem}
+.col-12{grid-column:span 12}
+.col-md-2{grid-column:span 12}
+.col-md-3{grid-column:span 12}
+.col-md-4{grid-column:span 12}
+.col-md-5{grid-column:span 12}
+.col-md-6{grid-column:span 12}
+.col-md-7{grid-column:span 12}
+.col-md-8{grid-column:span 12}
+.col-md-9{grid-column:span 12}
+.col-md-10{grid-column:span 12}
+@media(min-width:768px){
+  .col-md-2{grid-column:span 2}.col-md-3{grid-column:span 3}.col-md-4{grid-column:span 4}
+  .col-md-5{grid-column:span 5}.col-md-6{grid-column:span 6}.col-md-7{grid-column:span 7}
+  .col-md-8{grid-column:span 8}.col-md-9{grid-column:span 9}.col-md-10{grid-column:span 10}
+}
+@media(min-width:1024px){
+  .col-lg-3{grid-column:span 3}.col-lg-4{grid-column:span 4}.col-lg-5{grid-column:span 5}
+  .col-lg-6{grid-column:span 6}.col-lg-7{grid-column:span 7}.col-lg-8{grid-column:span 8}
+  .col-lg-9{grid-column:span 9}.col-lg-10{grid-column:span 10}
+  .col-lg-start-1{grid-column-start:1}.col-lg-start-2{grid-column-start:2}
+  .col-lg-start-6{grid-column-start:6}.col-lg-start-7{grid-column-start:7}
+  .col-lg-start-8{grid-column-start:8}.col-lg-start-9{grid-column-start:9}
+  .col-lg-start-10{grid-column-start:10}
+  .lg-row-1{grid-row-start:1}
+  .lg-self-end{align-self:end}
+}
+.items-center{align-items:center}
+.items-baseline{align-items:baseline}
+.items-start{align-items:start}
+.gap-y-10{row-gap:2.5rem}
+
+/* Hero */
+.hero{padding:2.5rem 0 var(--section-tight)}
+.hero-meta{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ash);padding-top:1rem}
+.hero-meta-bottom{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ash);padding-bottom:1rem;flex-direction:column;gap:.5rem}
+@media(min-width:640px){.hero-meta-bottom{flex-direction:row}}
+.hero-mark{margin:2rem 0}
+@media(min-width:768px){.hero-mark{margin:3rem 0}}
+.hero-headline{margin-top:var(--section);max-width:18ch}
+.hero-cta{margin-top:var(--block);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem}
+
+/* lists / dl / forms */
+.list-bordered>li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid rgba(200,191,177,0.6)}
+.list-bordered{border-top:1px solid var(--ash)}
+dl.ficha{border-top:1px solid var(--ash)}
+dl.ficha>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid rgba(200,191,177,0.6)}
+dt{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink-muted)}
+dd.accent{color:var(--terracotta)}
+
+/* Forms */
+.form-input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(244,239,230,0.3);padding:.75rem 0;color:var(--bone);font-family:var(--font-sans);font-size:1rem;outline:none;transition:border-color .3s var(--ease)}
+.form-input:focus{border-color:var(--terracotta)}
+.form-input::placeholder{color:rgba(244,239,230,0.4)}
+.form-input.select{appearance:none;-webkit-appearance:none}
+textarea.form-input{resize:none;min-height:6rem}
+.form-label{display:block}
+.form-label-text{display:block;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:rgba(244,239,230,0.6);margin-bottom:.25rem}
+
+.path-list{border-top:1px solid rgba(244,239,230,0.15);margin-top:2rem}
+.path-list li{border-bottom:1px solid rgba(244,239,230,0.15)}
+.path-button{display:flex;align-items:baseline;justify-content:space-between;width:100%;padding:1.5rem 0;text-align:left;color:var(--bone);transition:transform .3s var(--ease)}
+.path-button-label{display:flex;flex-direction:column;gap:.25rem}
+.path-button-name{font-family:var(--font-display);font-size:2.5rem;line-height:1;color:var(--bone);letter-spacing:-0.02em}
+.path-button-blurb{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.12em;color:rgba(244,239,230,0.55)}
+.path-button-arrow{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.18em;color:rgba(244,239,230,0.55);transition:transform .3s var(--ease),color .3s var(--ease)}
+.path-button:hover .path-button-arrow{transform:translateX(4px);color:var(--terracotta)}
+
+/* Property card */
+.property-card{border-bottom:1px solid var(--ash);padding:var(--section-tight) 0}
+.property-card:first-child{padding-top:0}
+.property-card .card-cta-arrow{display:inline-block;transition:transform .3s var(--ease)}
+.property-card:hover .card-cta-arrow{transform:translateX(6px)}
+
+/* Property visual placeholder */
+.property-visual{font-family:var(--font-mono);color:var(--ink)}
+.property-visual-frame{position:relative;aspect-ratio:4/3;border:1px solid var(--ash);background:var(--linen);overflow:hidden}
+.property-visual-corner{position:absolute;top:1.5rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-muted)}
+.property-visual-corner.left{left:1.5rem}
+.property-visual-corner.right{right:1.5rem}
+.property-visual-number{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:clamp(6rem,18vw,14rem);line-height:1;color:var(--ash);user-select:none}
+.property-visual-bottom{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--ash);padding-top:1rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-muted)}
+.property-visual-caption{margin-top:1.5rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--ash);padding-top:1rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-muted)}
+
+/* Team portrait */
+.team-portrait{font-family:var(--font-mono);color:var(--bone)}
+.team-portrait-frame{position:relative;aspect-ratio:4/5;background:var(--ink);overflow:hidden}
+.team-portrait-corner{position:absolute;top:1.5rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:rgba(244,239,230,0.55)}
+.team-portrait-corner.left{left:1.5rem}
+.team-portrait-corner.right{right:1.5rem}
+.team-portrait-initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:clamp(6rem,17vw,13rem);line-height:1;color:rgba(244,239,230,0.8);letter-spacing:-0.04em;user-select:none}
+.team-portrait-bottom{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid rgba(244,239,230,0.2);padding-top:.75rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:rgba(244,239,230,0.55)}
+.team-portrait-caption{margin-top:1.5rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--ash);padding-top:1rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-muted)}
+
+/* Footer */
+.site-footer{background:var(--ink);color:var(--bone);margin-top:var(--section)}
+.footer-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 1.5rem;row-gap:4rem;padding:var(--section-tight) 0}
+.footer-bottom{margin-top:var(--block);padding-top:2rem;border-top:1px solid rgba(244,239,230,0.15);display:flex;flex-direction:column;gap:1rem}
+@media(min-width:768px){.footer-bottom{flex-direction:row;justify-content:space-between}}
+
+/* Mobile drawer */
+.mobile-drawer{position:fixed;inset:0;z-index:50;background:var(--bone);transition:opacity 500ms var(--ease);opacity:0;pointer-events:none}
+.mobile-drawer.open{opacity:1;pointer-events:auto}
+.mobile-drawer-inner{display:flex;flex-direction:column;height:100%}
+.mobile-drawer-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--ash)}
+.mobile-drawer-nav{flex:1;overflow-y:auto;padding:var(--block) 1.5rem 1.5rem}
+.mobile-drawer-nav ul li{border-bottom:1px solid rgba(200,191,177,0.6)}
+.mobile-drawer-nav ul li:last-child{border-bottom:0}
+.mobile-drawer-nav a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.25rem 0}
+.mobile-drawer-nav .item-name{font-family:var(--font-display);font-size:2.5rem;line-height:1;letter-spacing:-0.02em}
+.mobile-drawer-nav .item-num{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-muted)}
+.mobile-drawer-foot{padding:2rem 1.5rem;border-top:1px solid var(--ash)}
+@media(min-width:768px){.mobile-drawer{display:none}}
+
+/* misc */
+.flex-col{display:flex;flex-direction:column}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.gap-4{gap:1rem}
+.gap-6{gap:1.5rem}
+.gap-8{gap:2rem}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mt-3{margin-top:.75rem}
+.mt-4{margin-top:1rem}
+.mt-6{margin-top:1.5rem}
+.mt-8{margin-top:2rem}
+.mt-10{margin-top:2.5rem}
+.mt-block{margin-top:var(--block)}
+.mt-section-tight{margin-top:var(--section-tight)}
+.pb-3{padding-bottom:.75rem}
+.pt-4{padding-top:1rem}
+.pt-section-tight{padding-top:var(--section-tight)}
+.pt-block{padding-top:var(--block)}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.flex{display:flex}
+.flex-wrap{flex-wrap:wrap}
+.justify-between{justify-content:space-between}
+.inline-block{display:inline-block}
+
+/* Page hidden */
+[data-page]{display:none}
+[data-page].active{display:block}
+
+/* Preview banner */
+.preview-banner{position:fixed;bottom:1rem;right:1rem;z-index:30;background:var(--ink);color:var(--bone);font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:0.14em;padding:.6rem 1rem;border-radius:1px;box-shadow:0 4px 24px rgba(0,0,0,0.15);opacity:.85;pointer-events:none}
+@media(max-width:640px){.preview-banner{bottom:.5rem;right:.5rem;font-size:.65rem}}
+</style>
+</head>
+<body>
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-row">
+      <a href="#" class="brand-link" data-route="home" aria-label="OMA.KASAS — Inicio">
+        <span class="brand-mark size-sm">
+          <span>OMA</span>
+          <svg viewBox="0 0 100 100" class="enso" aria-hidden="true"><path d="M 78 26 a 36 38 -8 1 1 -42 -6" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>
+          <span>KASAS</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#equipo" data-route="equipo">Equipo</a></li>
+          <li><a href="#propiedades" data-route="propiedades">Propiedades</a></li>
+          <li><a href="#home/comprar" data-route="home" data-anchor="comprar">Comprar</a></li>
+          <li><a href="#home/contacto" data-route="home" data-anchor="contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="#home/contacto" class="header-cta link-editorial" data-route="home" data-anchor="contacto">Hablemos →</a>
+      <button class="hamburger" id="open-menu" aria-label="Abrir menú">
+        <span class="hamburger-icon" aria-hidden="true"><span></span><span></span></span>
+        Menú
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" style="flex:1">
+
+<!-- ────────── HOME ────────── -->
+<section data-page="home" class="active">
+  <!-- Hero / Masthead -->
+  <section class="hero">
+    <div class="container">
+      <header>
+        <div class="hero-meta">
+          <span class="text-caption color-ink-muted font-mono">§ 00 — Inicio</span>
+          <span class="text-caption color-ink-muted font-mono">Buenos Aires · MMXXVI</span>
+        </div>
+        <div class="hero-mark">
+          <span class="brand-mark size-hero">
+            <span>OMA</span>
+            <svg viewBox="0 0 100 100" class="enso" aria-hidden="true"><path d="M 78 26 a 36 38 -8 1 1 -42 -6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+            <span>KASAS</span>
+          </span>
+        </div>
+        <div class="hero-meta-bottom">
+          <span class="text-caption color-ink-muted font-mono">Asesoramiento integral inmobiliario</span>
+          <span class="text-caption color-ink-muted font-mono">Liderado por Juli Cutrin</span>
+        </div>
+      </header>
+      <div style="margin-top:var(--section)">
+        <div class="grid-12">
+          <div class="col-12 col-lg-10 col-lg-start-2" data-reveal="out">
+            <h1 class="font-display text-display-xl text-balance hero-headline">
+              Una de las decisiones más importantes de tu vida. <span class="italic" style="color:rgba(181,83,61,0.9)">Confiánosla.</span>
+            </h1>
+            <div class="hero-cta">
+              <a href="#home/nosotros" class="link-editorial text-body" data-route="home" data-anchor="nosotros">Cómo trabajamos →</a>
+              <a href="#home/contacto" class="link-editorial text-body" data-route="home" data-anchor="contacto">Hablemos →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §01 Nosotros -->
+  <section id="nosotros" class="section">
+    <div class="container">
+      <header class="section-eyebrow">
+        <span class="section-number">§ 01</span>
+        <span class="section-number">Quiénes somos</span>
+      </header>
+      <div class="grid-12" style="row-gap:3rem">
+        <div class="col-12 col-lg-7" data-reveal="out">
+          <h2 class="font-display text-display" style="max-width:16ch">Somos <span class="italic">OMA.KASAS</span></h2>
+          <div class="mt-block flex-col gap-6 max-w-prose">
+            <p class="text-body-lg" style="color:rgba(27,24,21,0.85)">
+              <em class="font-display italic">OMA</em>, en alemán, significa abuela. Y no es casualidad. Es también el espíritu del <em class="font-display italic">omakase</em> japonés — la confianza absoluta en quien tiene el oficio.
+            </p>
+            <p class="font-display italic text-display-sm" style="line-height:1.1;max-width:20ch;margin-top:1rem">Hay una sabiduría en eso que no se estudia.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 col-lg-start-9" data-reveal="out">
+          <p class="section-number">El equipo</p>
+          <ul class="list-bordered mt-6">
+            <li><span class="font-display text-body-lg">Juli Cutrin</span><span class="text-caption color-ink-muted font-mono">Asesora integral</span></li>
+            <li><span class="font-display text-body-lg">Miriam Coria</span><span class="text-caption color-ink-muted font-mono">Miri</span></li>
+            <li><span class="font-display text-body-lg">Elsa Delelisi</span><span class="text-caption color-ink-muted font-mono">Elsi</span></li>
+            <li><span class="font-display text-body-lg">Ale Montiel</span><span></span></li>
+            <li><span class="font-display text-body-lg">Stella Maris de la Pina</span><span></span></li>
+          </ul>
+          <p class="section-number mt-10">Matriculados</p>
+          <ul class="list-bordered mt-6">
+            <li><span class="font-display text-body-lg">Raúl Alvarez</span><span class="text-caption color-ink-muted font-mono">Broker CUCICBA</span></li>
+            <li><span class="font-display text-body-lg">Ezequiel Marcelo</span><span class="text-caption color-ink-muted font-mono">Matrícula Provincia BA</span></li>
+          </ul>
+          <a href="#equipo" class="link-editorial mt-8 inline-block text-caption font-mono" data-route="equipo">Conocé al equipo completo →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §02 Servicio -->
+  <section id="servicio" class="section tone-linen">
+    <div class="container">
+      <header class="section-eyebrow">
+        <span class="section-number">§ 02</span>
+        <span class="section-number">El servicio</span>
+      </header>
+      <div data-reveal="out">
+        <h2 class="font-display text-display" style="max-width:20ch">Cada situación es <span class="italic">única.</span></h2>
+      </div>
+      <div class="grid-12 mt-section-tight" style="row-gap:3rem">
+        <div class="col-12 col-lg-6" data-reveal="out">
+          <p class="section-number">Track 1 · Procesos complejos</p>
+          <h3 class="font-display text-display-sm italic color-terracotta mt-4">Cuando la situación es más que una venta.</h3>
+          <p class="text-body mt-6 max-w-prose" style="color:rgba(27,24,21,0.8)">Separaciones, herencias, sucesiones, sociedades que se disuelven. Una propiedad en el centro de algo más complejo que una transacción.</p>
+          <ol class="list-bordered mt-block">
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem 0">
+              <span class="text-caption color-ink-muted font-mono">01</span>
+              <div><h4 class="font-display text-body-lg">Onboarding</h4><p class="text-body mt-1" style="color:rgba(27,24,21,0.75)">Reunión con todas las partes. Sin juicios, sin apuros.</p></div>
+            </li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem 0">
+              <span class="text-caption color-ink-muted font-mono">02</span>
+              <div><h4 class="font-display text-body-lg">Diagnóstico</h4><p class="text-body mt-1" style="color:rgba(27,24,21,0.75)">Análisis legal, emocional y de tiempos. Decidimos juntos cómo avanzar.</p></div>
+            </li>
+          </ol>
+        </div>
+        <div class="col-12 col-lg-6" data-reveal="out">
+          <p class="section-number">Track 2 · Ventas residenciales</p>
+          <h3 class="font-display text-display-sm italic color-terracotta mt-4">Tu venta, con acompañamiento real.</h3>
+          <p class="text-body mt-6 max-w-prose" style="color:rgba(27,24,21,0.8)">Para quienes quieren vender con un servicio que va mucho más allá de publicar un aviso.</p>
+          <ol class="list-bordered mt-block">
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem 0">
+              <span class="text-caption color-ink-muted font-mono">01</span>
+              <div><h4 class="font-display text-body-lg">Tasación</h4><p class="text-body mt-1" style="color:rgba(27,24,21,0.75)">Informe honesto del valor real, sin promesas infladas.</p></div>
+            </li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem 0">
+              <span class="text-caption color-ink-muted font-mono">02</span>
+              <div><h4 class="font-display text-body-lg">Acompañamiento</h4><p class="text-body mt-1" style="color:rgba(27,24,21,0.75)">Estamos al lado tuyo en cada paso. Respondemos, contenemos, guiamos.</p></div>
+            </li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem 0">
+              <span class="text-caption color-ink-muted font-mono">03</span>
+              <div><h4 class="font-display text-body-lg">Cierre</h4><p class="text-body mt-1" style="color:rgba(27,24,21,0.75)">Que cierre bien. Legal, económica y emocionalmente.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §03 Vendemos -->
+  <section id="vendemos" class="section">
+    <div class="container">
+      <header class="section-eyebrow">
+        <span class="section-number">§ 03</span>
+        <span class="section-number">Cómo vendemos tu propiedad</span>
+      </header>
+      <div data-reveal="out">
+        <h2 class="font-display text-display" style="max-width:18ch">Tu propiedad, presentada <span class="italic">como merece.</span></h2>
+      </div>
+      <div class="grid-12 mt-section-tight items-center" style="row-gap:3rem">
+        <div class="col-12 col-lg-8" data-reveal="out">
+          <!-- FloorPlan SVG -->
+          <figure class="font-mono" style="color:var(--ink)">
+            <svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de muestra: dos ambientes Buenos Aires" style="width:100%;height:auto">
+              <g stroke="currentColor" fill="none" stroke-linecap="square">
+                <line x1="60" y1="60" x2="1140" y2="60" stroke-width="5"/>
+                <line x1="1140" y1="60" x2="1140" y2="500" stroke-width="5"/>
+                <line x1="1140" y1="720" x2="1140" y2="840" stroke-width="5"/>
+                <line x1="1135" y1="500" x2="1135" y2="720" stroke-width="1.2"/>
+                <line x1="1145" y1="500" x2="1145" y2="720" stroke-width="1.2"/>
+                <line x1="60" y1="840" x2="380" y2="840" stroke-width="5"/>
+                <line x1="820" y1="840" x2="1140" y2="840" stroke-width="5"/>
+                <line x1="380" y1="835" x2="820" y2="835" stroke-width="1.2"/>
+                <line x1="380" y1="845" x2="820" y2="845" stroke-width="1.2"/>
+                <line x1="60" y1="60" x2="60" y2="160" stroke-width="5"/>
+                <line x1="60" y1="280" x2="60" y2="840" stroke-width="5"/>
+                <path d="M 60 280 A 120 120 0 0 1 180 160" stroke-width="1.2"/>
+                <line x1="60" y1="280" x2="180" y2="160" stroke-width="1.2"/>
+                <line x1="700" y1="60" x2="700" y2="200" stroke-width="3"/>
+                <line x1="700" y1="280" x2="700" y2="580" stroke-width="3"/>
+                <line x1="700" y1="680" x2="700" y2="840" stroke-width="3"/>
+                <path d="M 700 280 A 80 80 0 0 1 780 200" stroke-width="1"/>
+                <line x1="700" y1="280" x2="780" y2="200" stroke-width="1"/>
+                <path d="M 700 680 A 100 100 0 0 0 800 580" stroke-width="1"/>
+                <line x1="700" y1="680" x2="800" y2="580" stroke-width="1"/>
+                <line x1="700" y1="380" x2="1140" y2="380" stroke-width="3"/>
+                <line x1="80" y1="300" x2="500" y2="300" stroke-width="1.2" stroke-dasharray="6 4"/>
+                <line x1="500" y1="60" x2="500" y2="300" stroke-width="1.2" stroke-dasharray="6 4"/>
+                <text x="380" y="600" text-anchor="middle" font-size="22" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">LIVING · COMEDOR</text>
+                <text x="380" y="630" text-anchor="middle" font-size="14" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.55">22.4 m²</text>
+                <text x="280" y="180" text-anchor="middle" font-size="18" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">COCINA</text>
+                <text x="280" y="205" text-anchor="middle" font-size="12" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.55">8.6 m²</text>
+                <text x="920" y="220" text-anchor="middle" font-size="18" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">BAÑO</text>
+                <text x="920" y="245" text-anchor="middle" font-size="12" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.55">4.1 m²</text>
+                <text x="920" y="600" text-anchor="middle" font-size="22" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">DORMITORIO</text>
+                <text x="920" y="630" text-anchor="middle" font-size="14" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.55">14.2 m²</text>
+                <text x="600" y="875" text-anchor="middle" font-size="11" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.6">VENTANAL · ORIENTACIÓN SUR</text>
+                <g opacity="0.55" stroke-width="0.8">
+                  <line x1="60" y1="50" x2="60" y2="20"/><line x1="1140" y1="50" x2="1140" y2="20"/>
+                  <line x1="60" y1="35" x2="1140" y2="35"/>
+                  <line x1="55" y1="30" x2="65" y2="40"/><line x1="1135" y1="30" x2="1145" y2="40"/>
+                </g>
+                <text x="600" y="28" text-anchor="middle" font-size="11" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.7">10.80 M</text>
+                <g transform="translate(1080,130)">
+                  <circle r="28" fill="none" stroke-width="0.8" opacity="0.6"/>
+                  <path d="M 0 -22 L 6 6 L 0 0 L -6 6 Z" fill="currentColor" stroke="none"/>
+                  <text x="0" y="-32" text-anchor="middle" font-size="12" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">N</text>
+                </g>
+                <g transform="translate(80,770)" opacity="0.7">
+                  <line x1="0" y1="0" x2="120" y2="0" stroke-width="1"/>
+                  <line x1="0" y1="-4" x2="0" y2="4" stroke-width="1"/>
+                  <line x1="60" y1="-3" x2="60" y2="3" stroke-width="1"/>
+                  <line x1="120" y1="-4" x2="120" y2="4" stroke-width="1"/>
+                  <text x="0" y="20" font-size="10" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">0</text>
+                  <text x="60" y="20" text-anchor="middle" font-size="10" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">1M</text>
+                  <text x="120" y="20" text-anchor="middle" font-size="10" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">2M</text>
+                </g>
+              </g>
+            </svg>
+            <figcaption class="property-visual-caption">
+              <span>Plano de muestra</span>
+              <span>Av. ejemplo 1234 — 4° B</span>
+              <span>62 m²</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-lg-3 col-lg-start-10" data-reveal="out">
+          <p class="section-number color-terracotta">El plano</p>
+          <p class="font-display italic text-display-sm mt-4" style="line-height:1.1">Cada propiedad lleva el suyo.</p>
+          <p class="text-body mt-6" style="color:rgba(27,24,21,0.75)">Dibujado en nuestro sistema gráfico. El interesado se lleva una copia tras la visita.</p>
+        </div>
+      </div>
+      <ul class="list-bordered mt-section-tight" id="capacidades-list"></ul>
+    </div>
+  </section>
+
+  <!-- §04 Comprar -->
+  <section id="comprar" class="section tone-linen">
+    <div class="container">
+      <header class="section-eyebrow">
+        <span class="section-number">§ 04</span>
+        <span class="section-number">Buscá tu casa con nosotros</span>
+      </header>
+      <div data-reveal="out">
+        <h2 class="font-display text-display" style="max-width:18ch">Tu próxima casa, con quien <span class="italic">te entiende.</span></h2>
+      </div>
+      <div class="grid-12 mt-section-tight" style="row-gap:3rem">
+        <div class="col-12 col-md-4" data-reveal="out">
+          <p class="section-number color-terracotta">Primero</p>
+          <h3 class="font-display text-display-sm mt-4">Te escuchamos.</h3>
+          <p class="text-body mt-6" style="color:rgba(27,24,21,0.8)">Antes de mostrarte una propiedad, queremos entender qué buscás de verdad.</p>
+        </div>
+        <div class="col-12 col-md-4" data-reveal="out">
+          <p class="section-number color-terracotta">Después</p>
+          <h3 class="font-display text-display-sm mt-4">Buscamos.</h3>
+          <p class="text-body mt-6" style="color:rgba(27,24,21,0.8)">Recorremos el mercado con criterio y te traemos solo lo que tiene sentido.</p>
+        </div>
+        <div class="col-12 col-md-4" data-reveal="out">
+          <p class="section-number color-terracotta">Hasta el final</p>
+          <h3 class="font-display text-display-sm mt-4">Te acompañamos.</h3>
+          <p class="text-body mt-6" style="color:rgba(27,24,21,0.8)">En cada visita, en cada negociación y en cada decisión. Hasta que esté firmado.</p>
+        </div>
+      </div>
+      <div class="mt-section-tight editorial-rule pt-block">
+        <p class="font-display text-lead" style="max-width:28ch">¿Encontraste algo por tu cuenta? Una segunda mirada a tiempo cambia el resultado. <a href="#home/contacto" class="link-editorial italic" data-route="home" data-anchor="contacto">Pedinos una.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- §05 Red -->
+  <section id="red" class="section">
+    <div class="container">
+      <header class="section-eyebrow">
+        <span class="section-number">§ 05</span>
+        <span class="section-number">Con quiénes trabajamos</span>
+      </header>
+      <div data-reveal="out">
+        <h2 class="font-display text-display" style="max-width:18ch">No trabajamos <span class="italic">solos.</span></h2>
+      </div>
+      <div class="grid-12 mt-section-tight" style="row-gap:3rem">
+        <div class="col-12 col-lg-6" data-reveal="out">
+          <p class="section-number">Aliados estratégicos</p>
+          <ul class="list-bordered mt-8">
+            <li><span class="font-display text-body-lg">Hausler</span><span class="text-caption color-ink-muted font-mono text-right">Cajas de seguridad privadas</span></li>
+            <li><span class="font-display text-body-lg">Neft Marketing</span><span class="text-caption color-ink-muted font-mono text-right">Marketing inmobiliario</span></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-5 col-lg-start-8" data-reveal="out">
+          <p class="section-number">Red de profesionales</p>
+          <p class="font-display italic text-lead mt-8 max-w-prose">Escribanos, abogados, contadores, agrimensores. Los nuestros o los tuyos — el equipo funciona igual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §06 Contacto -->
+  <section id="contacto" class="section tone-ink">
+    <div class="container">
+      <header class="section-eyebrow">
+        <span class="section-number">§ 06</span>
+        <span class="section-number">Contacto</span>
+      </header>
+      <div class="grid-12" style="row-gap:3rem">
+        <div class="col-12 col-lg-6" data-reveal="out">
+          <h2 class="font-display text-display" style="max-width:14ch;color:var(--bone)">Hablemos.</h2>
+          <p class="text-body-lg mt-6 max-w-prose" style="color:rgba(244,239,230,0.7)">No hace falta tener todo claro para dar el primer paso. Para eso estamos.</p>
+          <div class="flex-col gap-4 mt-block">
+            <a href="https://wa.me/5491141791421" target="_blank" rel="noopener noreferrer" class="font-display text-display-sm link-editorial" style="color:var(--bone);align-self:flex-start">+54 9 11 4179 1421</a>
+            <a href="https://instagram.com/oma.kasas" target="_blank" rel="noopener noreferrer" class="text-body-lg link-editorial" style="color:rgba(244,239,230,0.85);align-self:flex-start">@oma.kasas</a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5 col-lg-start-8" data-reveal="out">
+          <div id="contact-form-mount"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ────────── EQUIPO ────────── -->
+<section data-page="equipo">
+  <section style="padding:2.5rem 0 var(--section-tight)">
+    <div class="container">
+      <header>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ash);padding-top:1rem">
+          <span class="text-caption color-ink-muted font-mono">§ Equipo</span>
+          <span class="text-caption color-ink-muted font-mono">5 integrantes · MMXXVI</span>
+        </div>
+        <div class="grid-12 mt-block" style="row-gap:2rem">
+          <div class="col-12 col-lg-9">
+            <h1 class="font-display text-display-xl text-balance" style="max-width:12ch">El <span class="italic">equipo.</span></h1>
+          </div>
+          <div class="col-12 col-lg-3 col-lg-start-10 lg-self-end">
+            <p class="font-display italic text-lead max-w-prose" style="color:rgba(27,24,21,0.85)">Cinco voces, dos matriculados, una manera de trabajar.</p>
+          </div>
+        </div>
+      </header>
+    </div>
+  </section>
+  <section style="padding-bottom:var(--section)">
+    <div class="container">
+      <ul id="team-list" style="border-top:1px solid var(--ash);padding-top:var(--section-tight)"></ul>
+    </div>
+  </section>
+  <section class="bg-linen" style="padding:var(--section) 0">
+    <div class="container">
+      <div data-reveal="out">
+        <p class="section-number">Asociados</p>
+        <h2 class="font-display text-display mt-4" style="max-width:18ch">Matriculados, en <span class="italic">cada jurisdicción.</span></h2>
+        <p class="text-body-lg mt-8 max-w-prose" style="color:rgba(27,24,21,0.8)">Para que cada operación esté respaldada legal y profesionalmente, sin importar de qué lado de la General Paz esté la propiedad.</p>
+      </div>
+      <div class="grid-12 mt-section-tight editorial-rule pt-block" style="row-gap:3rem">
+        <div class="col-12 col-md-6" data-reveal="out">
+          <p class="text-caption color-terracotta font-mono">Capital Federal</p>
+          <h3 class="font-display text-display-sm mt-4">Raúl Alvarez</h3>
+          <p class="text-caption color-ink-muted font-mono mt-2">Broker matriculado CUCICBA</p>
+          <p class="text-body mt-6 max-w-prose" style="color:rgba(27,24,21,0.8)">Aporta el respaldo legal y profesional de su matrícula a las operaciones de OMA.KASAS en Capital.</p>
+        </div>
+        <div class="col-12 col-md-6" data-reveal="out">
+          <p class="text-caption color-terracotta font-mono">Provincia de Buenos Aires</p>
+          <h3 class="font-display text-display-sm mt-4">Ezequiel Marcelo</h3>
+          <p class="text-caption color-ink-muted font-mono mt-2">Matrícula Provincia de Buenos Aires</p>
+          <p class="text-body mt-6 max-w-prose" style="color:rgba(27,24,21,0.8)">Aporta el respaldo legal y profesional de su matrícula a las operaciones de OMA.KASAS en Provincia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ────────── PROPIEDADES (listing) ────────── -->
+<section data-page="propiedades">
+  <section style="padding:2.5rem 0 var(--section-tight)">
+    <div class="container">
+      <header>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ash);padding-top:1rem">
+          <span class="text-caption color-ink-muted font-mono">§ Propiedades</span>
+          <span class="text-caption color-ink-muted font-mono">5 vigentes · MMXXVI</span>
+        </div>
+        <div class="grid-12 mt-block" style="row-gap:2rem">
+          <div class="col-12 col-lg-9">
+            <h1 class="font-display text-display-xl text-balance" style="max-width:14ch">Cartera <span class="italic">actual.</span></h1>
+          </div>
+          <div class="col-12 col-lg-3 col-lg-start-10 lg-self-end">
+            <p class="font-display italic text-lead max-w-prose" style="color:rgba(27,24,21,0.85)">Una selección curada. Pocas, bien presentadas.</p>
+          </div>
+        </div>
+      </header>
+    </div>
+  </section>
+  <section style="padding-bottom:var(--section)">
+    <div class="container">
+      <ul id="properties-list" style="border-top:1px solid var(--ash);padding-top:var(--section-tight)"></ul>
+    </div>
+  </section>
+</section>
+
+<!-- ────────── PROPIEDAD (detail, dynamic) ────────── -->
+<section data-page="propiedad">
+  <div id="property-detail-mount"></div>
+</section>
+
+<!-- ────────── 404 ────────── -->
+<section data-page="not-found">
+  <section style="padding:var(--section) 0">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ash);padding-top:1rem">
+        <span class="text-caption color-ink-muted font-mono">§ 404</span>
+        <span class="text-caption color-ink-muted font-mono">No encontrada</span>
+      </div>
+      <div class="grid-12 mt-block">
+        <div class="col-12 col-lg-10 col-lg-start-2">
+          <h1 class="font-display text-display-xl text-balance" style="max-width:16ch">Esta página <span class="italic" style="color:rgba(181,83,61,0.9)">no está.</span></h1>
+          <p class="text-body-lg mt-block max-w-prose" style="color:rgba(27,24,21,0.75)">Tal vez la propiedad ya se vendió, o la URL traía un punto de más, o algo cambió de sitio. La cartera sigue ahí — nosotros también.</p>
+          <div class="mt-block flex flex-wrap gap-4" style="column-gap:2.5rem">
+            <a href="#propiedades" class="link-editorial text-body" data-route="propiedades">Ver la cartera →</a>
+            <a href="#" class="link-editorial text-body" data-route="home">Volver al inicio →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- ────────── FOOTER ────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="col-12 col-lg-5">
+        <span class="brand-mark size-lg" style="color:var(--bone)">
+          <span>OMA</span>
+          <svg viewBox="0 0 100 100" class="enso" aria-hidden="true"><path d="M 78 26 a 36 38 -8 1 1 -42 -6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+          <span>KASAS</span>
+        </span>
+        <p class="text-body mt-6" style="max-width:24rem;color:rgba(244,239,230,0.7)">Servicio de asesoramiento integral inmobiliario.<br>Buenos Aires.</p>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <p class="text-caption font-mono" style="color:rgba(244,239,230,0.6)">Contacto</p>
+        <div class="flex-col gap-4 mt-4 text-body">
+          <a href="https://wa.me/5491141791421" target="_blank" rel="noopener noreferrer" class="link-editorial">+54 9 11 4179 1421</a>
+          <a href="https://instagram.com/oma.kasas" target="_blank" rel="noopener noreferrer" class="link-editorial">@oma.kasas</a>
+          <a href="mailto:hola@omakasas.com.ar" class="link-editorial">hola@omakasas.com.ar</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <p class="text-caption font-mono" style="color:rgba(244,239,230,0.6)">Matriculados</p>
+        <div class="flex-col gap-4 mt-4 text-body" style="color:rgba(244,239,230,0.8)">
+          <span>Raúl Alvarez · Broker CUCICBA</span>
+          <span>Ezequiel Marcelo · Matrícula Provincia BA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="text-caption font-mono" style="color:rgba(244,239,230,0.5)">© 2026 OMA.KASAS — Buenos Aires, Argentina</p>
+      <p class="text-caption font-mono" style="color:rgba(244,239,230,0.5)">Hecho con oficio.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ────────── MOBILE DRAWER ────────── -->
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-inner">
+    <div class="mobile-drawer-header">
+      <a href="#" class="brand-link" data-route="home" data-mobile-close>
+        <span class="brand-mark size-sm">
+          <span>OMA</span>
+          <svg viewBox="0 0 100 100" class="enso" aria-hidden="true"><path d="M 78 26 a 36 38 -8 1 1 -42 -6" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>
+          <span>KASAS</span>
+        </span>
+      </a>
+      <button id="close-menu" aria-label="Cerrar menú" class="text-caption font-mono">Cerrar ✕</button>
+    </div>
+    <nav class="mobile-drawer-nav" aria-label="Navegación móvil">
+      <ul>
+        <li><a href="#" data-route="home" data-mobile-close><span class="item-name">Inicio</span><span class="item-num">§ 00</span></a></li>
+        <li><a href="#home/nosotros" data-route="home" data-anchor="nosotros" data-mobile-close><span class="item-name">Nosotros</span><span class="item-num">§ 01</span></a></li>
+        <li><a href="#home/servicio" data-route="home" data-anchor="servicio" data-mobile-close><span class="item-name">Servicio</span><span class="item-num">§ 02</span></a></li>
+        <li><a href="#equipo" data-route="equipo" data-mobile-close><span class="item-name">Equipo</span><span class="item-num">§ ·</span></a></li>
+        <li><a href="#propiedades" data-route="propiedades" data-mobile-close><span class="item-name">Propiedades</span><span class="item-num">§ ·</span></a></li>
+        <li><a href="#home/vendemos" data-route="home" data-anchor="vendemos" data-mobile-close><span class="item-name">Cómo vendemos</span><span class="item-num">§ 03</span></a></li>
+        <li><a href="#home/comprar" data-route="home" data-anchor="comprar" data-mobile-close><span class="item-name">Comprar</span><span class="item-num">§ 04</span></a></li>
+        <li><a href="#home/contacto" data-route="home" data-anchor="contacto" data-mobile-close><span class="item-name">Contacto</span><span class="item-num">§ 06</span></a></li>
+      </ul>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <p class="text-caption font-mono color-ink-muted">Directo</p>
+      <div class="flex-col gap-2 mt-3">
+        <a href="https://wa.me/5491141791421" target="_blank" rel="noopener noreferrer" class="text-body-lg link-editorial">+54 9 11 4179 1421</a>
+        <a href="https://instagram.com/oma.kasas" target="_blank" rel="noopener noreferrer" class="text-body-lg link-editorial">@oma.kasas</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="preview-banner">Vista previa · Para Juli</div>
+
+<script>
+// ───────── Data ─────────
+const PROPERTIES = [
+  {slug:"palermo-soho-plaza-armenia",number:"01",status:"vigente",neighborhood:"Palermo Soho",title:"Sobre Plaza Armenia",type:"Departamento de 3 ambientes con balcón aterrazado",area:78,rooms:"3 ambientes",floor:"Planta alta",price:"USD 295.000",intro:"Tres ambientes con balcón aterrazado, una cuadra de Plaza Armenia.",description:"Cocina integrada al living, dos dormitorios al frente con luz directa de la mañana. Todo a estrenar — el edificio se entregó en 2024 y este es el departamento que el desarrollador se había guardado para él.",features:["Balcón aterrazado","Cocina integrada al living","Frente al sol del este","Edificio 2024 — a estrenar","Cochera fija incluida","Bajas expensas"],hasFloorPlan:true},
+  {slug:"belgrano-r-casa-baja",number:"02",status:"vigente",neighborhood:"Belgrano R",title:"Casa de barrio sobre lote propio",type:"Casa de dos plantas con jardín y quincho",area:220,rooms:"4 ambientes",floor:"2 plantas",price:"USD 480.000",intro:"Casa baja de 1940 reciclada con respeto al estilo original.",description:"Tres dormitorios, jardín al fondo y un detalle infrecuente: el quincho recibe luz por las cuatro caras. Pisos de pinotea recuperados, cocina abierta al living y un baño en planta baja que no estaba en el original — pero parece que sí.",features:["Lote propio 8,66 × 30 m","3 dormitorios","Jardín y quincho","Reciclada en 2022","Garage para 2 autos","Pisos de pinotea originales"],hasFloorPlan:false},
+  {slug:"villa-crespo-reloj-murillo",number:"03",status:"vigente",neighborhood:"Villa Crespo",title:"Bajo el reloj de Murillo",type:"Departamento de 2 ambientes luminoso",area:52,rooms:"2 ambientes",floor:"3° piso",price:"USD 175.000",intro:"Dos ambientes luminosos en una cuadra que todavía es del barrio.",description:"Cocina recién renovada, baño completo a nuevo. La ubicación lo dice todo: Villa Crespo cambió mucho, pero esta cuadra todavía tiene almacén, panadería y vecinos que se conocen por el nombre.",features:["Frente luminoso","Cocina nueva","Baño renovado","Bajas expensas","Apto crédito","Edificio bien mantenido"],hasFloorPlan:false},
+  {slug:"nunez-vista-rio",number:"04",status:"vigente",neighborhood:"Núñez",title:"Sobre el río",type:"Monoambiente luminoso con vista despejada",area:38,rooms:"Monoambiente",floor:"Piso 7",price:"USD 145.000",intro:"Monoambiente con vista despejada al río de la Plata.",description:"Edificio de los 60 con muy buena planta. Sale el sol por el este, entra todo el día. Para alguien que vive solo y le interesa más la luz que los metros.",features:["Vista al río","Sol del este, todo el día","Edificio impecable","Apto crédito","Bajas expensas","Cerca del Tren de la Costa"],hasFloorPlan:false},
+  {slug:"recoleta-plaza-vicente-lopez",number:"05",status:"vigente",neighborhood:"Recoleta",title:"Frente a Plaza Vicente López",type:"Semipiso clásico de cuatro ambientes",area:145,rooms:"4 ambientes",floor:"Planta alta",price:"USD 720.000",intro:"Semipiso clásico sobre una de las plazas más queridas del barrio.",description:"Cuatro ambientes amplios, dos baños, dependencia de servicio. Pisos de roble originales, molduras intactas, ventanas que dan a Plaza Vicente López. Un edificio impecable con portería full time — de los que ya no se construyen.",features:["Frente a Plaza Vicente López","4 ambientes amplios","Dependencia de servicio","Pisos de roble originales","Portería 24 hs","Cocheras opcionales en el subsuelo"],hasFloorPlan:false},
+];
+
+const TEAM = [
+  {slug:"juli-cutrin",number:"01",name:"Juli Cutrin",role:"Asesora integral — funda y conduce",bio:["Asesora integral en negocios inmobiliarios. Lidera el equipo y conduce cada operación desde la primera reunión hasta el cierre.","Cree que las decisiones inmobiliarias son, antes que nada, decisiones humanas. Con eso en la cabeza fundó OMA.KASAS."]},
+  {slug:"miriam-coria",number:"02",name:"Miriam Coria",nickname:"Miri",role:"Equipo OMA",bio:["Una de las abuelas del equipo. Acompaña los procesos en los momentos que requieren más escucha que estrategia.","Su rol es deliberadamente humano. Juli lo describe como 'el ancla emocional del proceso'."]},
+  {slug:"elsa-delelisi",number:"03",name:"Elsa Delelisi",nickname:"Elsi",role:"Equipo OMA",bio:["Otra de las abuelas del equipo. Forma parte del estudio desde el día uno.","Su mirada — paciente, atenta a los detalles, con la calma de quien ya vio mucho — es uno de los activos más valiosos de OMA.KASAS."]},
+  {slug:"ale-montiel",number:"04",name:"Ale Montiel",role:"Equipo OMA",bio:["Integrante del equipo. Aporta una mirada que complementa la de Juli y suma una voz más en cada decisión que merece pensarse en grupo."]},
+  {slug:"stella-de-la-pina",number:"05",name:"Stella Maris de la Pina",role:"Equipo OMA",bio:["Integrante del equipo. Acompaña los procesos donde la dimensión humana pesa tanto como la técnica."]},
+];
+
+const CAPACIDADES = [
+  {n:"01",title:"Homestaging",text:"Preparamos el espacio antes de fotografiarlo. Para que quien venga pueda imaginarse viviendo ahí."},
+  {n:"02",title:"Producción audiovisual",text:"Fotógrafos profesionales y un equipo de marketing especializado en el rubro. Cada imagen pensada para vender."},
+  {n:"03",title:"Video con drones",text:"Tomas aéreas que dan contexto, escala y perspectiva real al espacio."},
+  {n:"04",title:"Recorridos virtuales",text:"Para que cualquier interesado pueda visitar la propiedad desde donde esté, cuando quiera."},
+  {n:"05",title:"Planos y fichas técnicas",text:"Plano completo y ficha técnica de cada propiedad. El interesado se lleva una copia tras la visita."},
+];
+
+// ───────── Templating helpers ─────────
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+
+function propertyVisualHtml(p){
+  if(p.hasFloorPlan){
+    return `<figure class="font-mono" style="color:var(--ink)">
+      <svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano: ${escapeHtml(p.neighborhood)}" style="width:100%;height:auto">
+        <g stroke="currentColor" fill="none" stroke-linecap="square">
+          <line x1="60" y1="60" x2="1140" y2="60" stroke-width="5"/><line x1="1140" y1="60" x2="1140" y2="500" stroke-width="5"/><line x1="1140" y1="720" x2="1140" y2="840" stroke-width="5"/><line x1="1135" y1="500" x2="1135" y2="720" stroke-width="1.2"/><line x1="1145" y1="500" x2="1145" y2="720" stroke-width="1.2"/><line x1="60" y1="840" x2="380" y2="840" stroke-width="5"/><line x1="820" y1="840" x2="1140" y2="840" stroke-width="5"/><line x1="380" y1="835" x2="820" y2="835" stroke-width="1.2"/><line x1="380" y1="845" x2="820" y2="845" stroke-width="1.2"/><line x1="60" y1="60" x2="60" y2="160" stroke-width="5"/><line x1="60" y1="280" x2="60" y2="840" stroke-width="5"/><path d="M 60 280 A 120 120 0 0 1 180 160" stroke-width="1.2"/><line x1="60" y1="280" x2="180" y2="160" stroke-width="1.2"/><line x1="700" y1="60" x2="700" y2="200" stroke-width="3"/><line x1="700" y1="280" x2="700" y2="580" stroke-width="3"/><line x1="700" y1="680" x2="700" y2="840" stroke-width="3"/><path d="M 700 280 A 80 80 0 0 1 780 200" stroke-width="1"/><line x1="700" y1="280" x2="780" y2="200" stroke-width="1"/><path d="M 700 680 A 100 100 0 0 0 800 580" stroke-width="1"/><line x1="700" y1="680" x2="800" y2="580" stroke-width="1"/><line x1="700" y1="380" x2="1140" y2="380" stroke-width="3"/><line x1="80" y1="300" x2="500" y2="300" stroke-width="1.2" stroke-dasharray="6 4"/><line x1="500" y1="60" x2="500" y2="300" stroke-width="1.2" stroke-dasharray="6 4"/>
+          <text x="380" y="600" text-anchor="middle" font-size="22" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">LIVING · COMEDOR</text>
+          <text x="380" y="630" text-anchor="middle" font-size="14" letter-spacing="2" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none" opacity="0.55">22.4 m²</text>
+          <text x="280" y="180" text-anchor="middle" font-size="18" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">COCINA</text>
+          <text x="920" y="220" text-anchor="middle" font-size="18" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">BAÑO</text>
+          <text x="920" y="600" text-anchor="middle" font-size="22" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">DORMITORIO</text>
+          <g transform="translate(1080,130)"><circle r="28" fill="none" stroke-width="0.8" opacity="0.6"/><path d="M 0 -22 L 6 6 L 0 0 L -6 6 Z" fill="currentColor" stroke="none"/><text x="0" y="-32" text-anchor="middle" font-size="12" letter-spacing="3" font-family="JetBrains Mono, monospace" fill="currentColor" stroke="none">N</text></g>
+        </g>
+      </svg>
+      <figcaption class="property-visual-caption"><span>§ ${p.number}</span><span>${escapeHtml(p.neighborhood)} — ${escapeHtml(p.floor)}</span><span>${p.area} m²</span></figcaption>
+    </figure>`;
+  }
+  return `<figure class="property-visual">
+    <div class="property-visual-frame">
+      <div class="property-visual-corner left">§ ${p.number}</div>
+      <div class="property-visual-corner right">${p.status}</div>
+      <div class="property-visual-number">${p.number}</div>
+      <div class="property-visual-bottom"><span>Imagen próximamente</span><span>${p.area} m²</span></div>
+    </div>
+    <figcaption class="property-visual-caption"><span>§ ${p.number}</span><span>${escapeHtml(p.neighborhood)} — ${escapeHtml(p.floor)}</span><span>${p.area} m²</span></figcaption>
+  </figure>`;
+}
+
+function teamPortraitHtml(m){
+  const initials = m.name.split(/\s+/).map(p=>p[0]).filter(Boolean).slice(0,2).join('');
+  return `<figure class="team-portrait">
+    <div class="team-portrait-frame">
+      <div class="team-portrait-corner left">§ ${m.number}</div>
+      <div class="team-portrait-corner right">Buenos Aires</div>
+      <div class="team-portrait-initials">${initials}</div>
+      <div class="team-portrait-bottom"><span>Retrato pendiente</span><span>B/N · Editorial</span></div>
+    </div>
+    <figcaption class="team-portrait-caption"><span>§ ${m.number}</span><span>${escapeHtml(m.name)}</span><span class="text-right" style="max-width:20ch">${escapeHtml(m.role)}</span></figcaption>
+  </figure>`;
+}
+
+function propertyCardHtml(p,i){
+  const reversed = i % 2 === 1;
+  return `<li class="property-card" style="position:relative">
+    <div class="grid-12 items-center" style="row-gap:2.5rem">
+      <div class="col-12 col-lg-7" style="${reversed?'grid-column:6 / span 7;':''}" data-reveal="out">${propertyVisualHtml(p)}</div>
+      <div class="col-12 col-lg-4" style="${reversed?'grid-column:1 / span 4;grid-row:1':'grid-column:9 / span 4'}" data-reveal="out">
+        <p class="section-number" style="display:flex;gap:.75rem">§ ${p.number} · ${p.status}</p>
+        <h2 class="font-display text-display-sm mt-4">${escapeHtml(p.neighborhood)}</h2>
+        <p class="font-display italic text-lead color-terracotta mt-3" style="line-height:1.1">${escapeHtml(p.title)}</p>
+        <p class="text-body mt-6 max-w-prose" style="color:rgba(27,24,21,0.8)">${escapeHtml(p.intro)}</p>
+        <dl style="display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem 1.5rem;margin-top:2rem;font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:0.12em">
+          <div class="flex-col gap-1"><dt class="color-ink-muted">Sup.</dt><dd>${p.area} m²</dd></div>
+          <div class="flex-col gap-1"><dt class="color-ink-muted">Tipo</dt><dd>${escapeHtml(p.rooms)}</dd></div>
+          <div class="flex-col gap-1"><dt class="color-ink-muted">Piso</dt><dd>${escapeHtml(p.floor)}</dd></div>
+          <div class="flex-col gap-1"><dt class="color-ink-muted">Valor</dt><dd class="color-terracotta">${escapeHtml(p.price)}</dd></div>
+        </dl>
+        <a href="#propiedad/${p.slug}" class="link-editorial mt-8 inline-block text-body" data-route="propiedad" data-slug="${p.slug}" style="display:inline-flex;align-items:center;gap:.5rem">Conocer la propiedad <span class="card-cta-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </li>`;
+}
+
+function teamMemberCardHtml(m,i){
+  const reversed = i % 2 === 1;
+  return `<li class="property-card">
+    <div class="grid-12 items-start" style="row-gap:2.5rem">
+      <div class="col-12 col-lg-5" style="${reversed?'grid-column:8 / span 5':'grid-column:1 / span 5'}" data-reveal="out">${teamPortraitHtml(m)}</div>
+      <div class="col-12 col-lg-6" style="${reversed?'grid-column:1 / span 6;grid-row:1':'grid-column:7 / span 6'}" data-reveal="out">
+        <p class="section-number">§ ${m.number} · ${escapeHtml(m.role)}</p>
+        <h2 class="font-display text-display-sm mt-4">${escapeHtml(m.name)}</h2>
+        ${m.nickname?`<p class="font-display italic text-lead color-terracotta mt-2">&ldquo;${escapeHtml(m.nickname)}&rdquo;</p>`:''}
+        <div class="flex-col gap-6 mt-block max-w-prose text-body-lg" style="color:rgba(27,24,21,0.85)">
+          ${m.bio.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+      </div>
+    </div>
+  </li>`;
+}
+
+function capacidadHtml(c){
+  return `<li style="border-bottom:1px solid rgba(200,191,177,0.6);padding:2rem 0">
+    <div class="grid-12" style="row-gap:.5rem">
+      <div class="col-12 col-md-2"><span class="text-caption color-terracotta font-mono">§ ${c.n}</span></div>
+      <div class="col-12 col-md-4"><h3 class="font-display text-display-sm">${escapeHtml(c.title)}</h3></div>
+      <div class="col-12 col-md-6" style="${'grid-column:7 / span 6'}"><p class="text-body-lg max-w-prose" style="color:rgba(27,24,21,0.8)">${escapeHtml(c.text)}</p></div>
+    </div>
+  </li>`;
+}
+
+// ───────── Property detail rendering ─────────
+function renderPropertyDetail(slug){
+  const p = PROPERTIES.find(x=>x.slug===slug);
+  const mount = document.getElementById('property-detail-mount');
+  if(!p){
+    mount.innerHTML = `<section style="padding:var(--section) 0"><div class="container"><h1 class="font-display text-display">Propiedad no encontrada.</h1><p class="mt-4"><a href="#propiedades" class="link-editorial" data-route="propiedades">Ver la cartera →</a></p></div></section>`;
+    return;
+  }
+  mount.innerHTML = `
+  <section style="padding:2.5rem 0 var(--section-tight)">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ash);padding-top:1rem">
+        <a href="#propiedades" class="text-caption color-ink-muted font-mono link-editorial" data-route="propiedades">← Volver a la cartera</a>
+        <span class="text-caption color-ink-muted font-mono">§ ${p.number} · ${p.status}</span>
+      </div>
+      <div class="grid-12 mt-block" style="row-gap:2rem">
+        <div class="col-12 col-lg-8">
+          <h1 class="font-display text-display-xl text-balance" style="max-width:14ch">${escapeHtml(p.neighborhood)}</h1>
+          <p class="font-display italic text-display-sm color-terracotta mt-4" style="line-height:1.1;max-width:20ch">${escapeHtml(p.title)}</p>
+        </div>
+        <div class="col-12 col-lg-3 col-lg-start-10 lg-self-end">
+          <p class="text-caption color-ink-muted font-mono">Valor de venta</p>
+          <p class="font-display text-display-sm mt-2">${escapeHtml(p.price)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-bottom:var(--section-tight)">
+    <div class="container">${propertyVisualHtml(p)}</div>
+  </section>
+  <section style="padding-bottom:var(--section)">
+    <div class="container">
+      <div class="grid-12 editorial-rule pt-section-tight" style="row-gap:3rem">
+        <div class="col-12 col-lg-7">
+          <p class="section-number">La propiedad</p>
+          <div class="flex-col gap-6 mt-6 max-w-prose text-body-lg" style="color:rgba(27,24,21,0.85)">
+            <p>${escapeHtml(p.type)}.</p>
+            <p>${escapeHtml(p.description)}</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 col-lg-start-9">
+          <p class="section-number">Ficha técnica</p>
+          <dl class="ficha mt-6">
+            <div><dt>Tipo</dt><dd class="font-display text-body-lg">${escapeHtml(p.rooms)}</dd></div>
+            <div><dt>Superficie</dt><dd class="font-display text-body-lg">${p.area} m²</dd></div>
+            <div><dt>Piso / planta</dt><dd class="font-display text-body-lg">${escapeHtml(p.floor)}</dd></div>
+            <div><dt>Estado</dt><dd class="font-display text-body-lg">${p.status}</dd></div>
+            <div><dt>Valor</dt><dd class="font-display text-body-lg accent">${escapeHtml(p.price)}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-bottom:var(--section)">
+    <div class="container">
+      <div class="grid-12 editorial-rule pt-section-tight" style="row-gap:2rem">
+        <div class="col-12 col-lg-4"><p class="section-number">Lo que la hace única</p></div>
+        <div class="col-12 col-lg-7 col-lg-start-6">
+          <ul style="display:grid;grid-template-columns:1fr;gap:1rem 2rem">
+            ${p.features.map((f,i)=>`<li style="display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid rgba(200,191,177,0.6);padding-bottom:.75rem"><span class="text-caption color-ink-muted font-mono">${String(i+1).padStart(2,'0')}</span><span class="font-display text-body-lg">${escapeHtml(f)}</span></li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-ink" style="padding:var(--section-tight) 0">
+    <div class="container">
+      <div class="grid-12 items-center" style="row-gap:3rem">
+        <div class="col-12 col-lg-7">
+          <h2 class="font-display text-display" style="color:var(--bone);max-width:18ch">¿Querés conocerla <span class="italic">en persona?</span></h2>
+          <p class="text-body-lg mt-6 max-w-prose" style="color:rgba(244,239,230,0.75)">Coordinamos visitas con calma — venís cuando podés y la recorremos sin apuros.</p>
+        </div>
+        <div class="col-12 col-lg-4 col-lg-start-9">
+          <div class="flex-col gap-4">
+            <a href="https://wa.me/5491141791421?text=${encodeURIComponent(`Hola, me interesa la propiedad de ${p.neighborhood} (§ ${p.number}).`)}" target="_blank" rel="noopener noreferrer" class="font-display text-display-sm link-editorial" style="color:var(--bone);align-self:flex-start">Escribir →</a>
+            <a href="#home/contacto" class="text-body-lg link-editorial" data-route="home" data-anchor="contacto" style="color:rgba(244,239,230,0.75);align-self:flex-start">O dejá tu consulta acá</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+  setupReveal();
+  setupRouteLinks();
+}
+
+// ───────── Routing ─────────
+function showPage(pageId){
+  document.querySelectorAll('[data-page]').forEach(el=>{
+    el.classList.toggle('active', el.dataset.page===pageId);
+  });
+}
+
+function handleHash(){
+  const raw = location.hash.slice(1);
+  const [route, sub] = raw.split('/');
+
+  if(route==='propiedad' && sub){
+    showPage('propiedad');
+    renderPropertyDetail(sub);
+    window.scrollTo({top:0,behavior:'instant'});
+    return;
+  }
+
+  const pages = ['home','equipo','propiedades','not-found'];
+  if(!route || route===''){
+    showPage('home');
+    window.scrollTo({top:0,behavior:'instant'});
+    return;
+  }
+  if(pages.includes(route)){
+    showPage(route);
+    if(route==='home' && sub){
+      requestAnimationFrame(()=>{
+        const target = document.getElementById(sub);
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      });
+    } else {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    return;
+  }
+  showPage('not-found');
+}
+
+function setupRouteLinks(){
+  document.querySelectorAll('[data-route]').forEach(link=>{
+    if(link.dataset.bound) return;
+    link.dataset.bound = 'true';
+  });
+}
+
+// ───────── Mobile drawer ─────────
+function setupMobileNav(){
+  const drawer = document.getElementById('mobile-drawer');
+  document.getElementById('open-menu').addEventListener('click',()=>{
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('close-menu').addEventListener('click',closeMenu);
+  drawer.querySelectorAll('[data-mobile-close]').forEach(el=>{
+    el.addEventListener('click',closeMenu);
+  });
+  function closeMenu(){
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.key==='Escape') closeMenu();
+  });
+}
+
+// ───────── Contact form ─────────
+const PATHS = [
+  {id:'vender',label:'Quiero vender',blurb:'Tengo una propiedad que vender bien.'},
+  {id:'comprar',label:'Quiero comprar',blurb:'Estoy buscando dónde vivir.'},
+  {id:'consulta',label:'Quiero entender',blurb:'Tengo una situación y necesito orientarme.'},
+];
+
+const PATH_QUESTIONS = {
+  vender:{specific:{label:'Zona o dirección',name:'zona',placeholder:'Palermo, Belgrano R...'},messageLabel:'Contanos un poco más'},
+  comprar:{specific:{label:'¿Qué barrio te imaginás?',name:'zona',placeholder:'Villa Crespo, Caballito...'},messageLabel:'Qué estás buscando'},
+  consulta:{specific:null,messageLabel:'Tu situación'},
+};
+
+function renderPathSelector(mount){
+  mount.innerHTML = `<div style="color:var(--bone)">
+    <p class="text-caption font-mono" style="color:rgba(244,239,230,0.6);margin-bottom:2rem">¿Por dónde empezamos?</p>
+    <ul class="path-list" id="path-list-ul">
+      ${PATHS.map((p,i)=>`<li>
+        <button type="button" class="path-button" data-path="${p.id}">
+          <span class="path-button-label">
+            <span class="path-button-name">${p.label}</span>
+            <span class="path-button-blurb">${p.blurb}</span>
+          </span>
+          <span class="path-button-arrow" aria-hidden="true">§0${i+1} →</span>
+        </button>
+      </li>`).join('')}
+    </ul>
+  </div>`;
+  mount.querySelectorAll('[data-path]').forEach(btn=>{
+    btn.addEventListener('click',()=>renderForm(mount,btn.dataset.path));
+  });
+}
+
+function renderForm(mount, pathId){
+  const path = PATHS.find(p=>p.id===pathId);
+  const q = PATH_QUESTIONS[pathId];
+  mount.innerHTML = `<form id="contact-form" style="color:var(--bone)">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(244,239,230,0.2);padding-bottom:.75rem;margin-bottom:var(--block)">
+      <span class="text-caption font-mono" style="color:rgba(244,239,230,0.85)">${path.label}</span>
+      <button type="button" class="text-caption font-mono link-editorial" id="change-path" style="color:rgba(244,239,230,0.6)">← Cambiar</button>
+    </div>
+    <div class="flex-col gap-8">
+      <label class="form-label">
+        <span class="form-label-text">Tu nombre</span>
+        <input type="text" name="nombre" required class="form-input">
+      </label>
+      <label class="form-label">
+        <span class="form-label-text">Teléfono o email</span>
+        <input type="text" name="contacto" required class="form-input" placeholder="+54 9 ...">
+      </label>
+      ${q.specific?`<label class="form-label">
+        <span class="form-label-text">${q.specific.label}</span>
+        <input type="text" name="${q.specific.name}" class="form-input" placeholder="${q.specific.placeholder}">
+      </label>`:''}
+      <label class="form-label">
+        <span class="form-label-text">${q.messageLabel}</span>
+        <textarea name="mensaje" rows="4" class="form-input" ${pathId==='consulta'?'required':''}></textarea>
+      </label>
+      <button type="submit" class="link-editorial text-caption font-mono" style="margin-top:1rem;color:var(--bone);align-self:flex-start;letter-spacing:0.18em">Continuá por WhatsApp →</button>
+      <p class="text-caption font-mono" style="color:rgba(244,239,230,0.4);letter-spacing:0.12em">Tu mensaje se abre en WhatsApp para que lo revises antes de enviarlo.</p>
+    </div>
+  </form>`;
+  document.getElementById('change-path').addEventListener('click',()=>renderPathSelector(mount));
+  document.getElementById('contact-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const nombre = (data.get('nombre')||'').toString().trim();
+    const contacto = (data.get('contacto')||'').toString().trim();
+    const zona = (data.get('zona')||'').toString().trim();
+    const mensaje = (data.get('mensaje')||'').toString().trim();
+    let middle;
+    if(pathId==='vender') middle = zona ? `Quiero vender. La propiedad está en ${zona}.` : 'Quiero vender una propiedad.';
+    else if(pathId==='comprar') middle = zona ? `Estoy buscando una casa en ${zona}.` : 'Estoy buscando una casa.';
+    else middle = 'Tengo una consulta:';
+    const lines = [`Hola OMA.KASAS, soy ${nombre}.`,'',middle];
+    if(mensaje){lines.push('',mensaje)}
+    lines.push('',`Me podés escribir a ${contacto}.`);
+    const url = `https://wa.me/5491141791421?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url,'_blank','noopener,noreferrer');
+  });
+}
+
+// ───────── Reveal on scroll ─────────
+function setupReveal(){
+  const els = document.querySelectorAll('[data-reveal="out"]');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.dataset.reveal = 'in';
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.18,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(el=>observer.observe(el));
+}
+
+// ───────── Smooth nav for in-page anchors via JS ─────────
+document.addEventListener('click',e=>{
+  const link = e.target.closest('a[data-route]');
+  if(!link) return;
+  // Let hash navigation handle it (prevent default on root home #)
+  const href = link.getAttribute('href');
+  if(href === '#'){
+    e.preventDefault();
+    if(location.hash !== '') history.pushState(null,'','#');
+    handleHash();
+  }
+});
+
+// ───────── Init ─────────
+document.getElementById('capacidades-list').innerHTML = CAPACIDADES.map(capacidadHtml).join('');
+document.getElementById('properties-list').innerHTML = PROPERTIES.map((p,i)=>propertyCardHtml(p,i)).join('');
+document.getElementById('team-list').innerHTML = TEAM.map((m,i)=>teamMemberCardHtml(m,i)).join('');
+renderPathSelector(document.getElementById('contact-form-mount'));
+
+setupMobileNav();
+setupReveal();
+handleHash();
+window.addEventListener('hashchange',handleHash);
+</script>
+</body>
+</html>

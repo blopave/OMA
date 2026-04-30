@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * OMA.KASAS — Design tokens
+ *
+ * Concepto: "El sitio como un cuaderno de campo de Juli."
+ * Tres capas fotográficas:
+ *   1. Editorial / marca → blanco y negro
+ *   2. Propiedades       → color cálido documentado
+ *   3. Línea / planos    → diferenciador único
+ */
+
+@theme {
+  /* ── Color ─────────────────────────────────────────────────────── */
+  /* Fondo principal: crema cálido (no blanco puro). */
+  --color-bone: #f4efe6;
+  /* Variante de fondo apenas más oscura, para layering sutil. */
+  --color-linen: #ece5d7;
+  /* Tinta: negro casi-negro y cálido. */
+  --color-ink: #1b1815;
+  /* Tinta atenuada para cuerpo y captions. */
+  --color-ink-muted: #5c554c;
+  /* Acento primario: terracota apagado. Uso < 5%. */
+  --color-terracotta: #b5533d;
+  /* Acento secundario: verde oliva polvo. Uso muy puntual. */
+  --color-olive: #7c8463;
+  /* Línea/borde editorial — ceniza. */
+  --color-ash: #c8bfb1;
+
+  /* ── Tipografía (carga via next/font en layout.tsx) ─────────────── */
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+
+  /* Escala tipográfica — pensada para revista, no para landing. */
+  --text-caption: 0.75rem;       /* 12px — captions, marginalia, código de plano */
+  --text-caption--line-height: 1.4;
+  --text-body-sm: 0.875rem;      /* 14px — auxiliar */
+  --text-body-sm--line-height: 1.55;
+  --text-body: 1rem;             /* 16px — cuerpo */
+  --text-body--line-height: 1.65;
+  --text-body-lg: 1.125rem;      /* 18px — bajadas */
+  --text-body-lg--line-height: 1.6;
+  --text-lead: 1.5rem;           /* 24px — entradas de sección */
+  --text-lead--line-height: 1.45;
+  --text-display-sm: 2.5rem;     /* 40px */
+  --text-display-sm--line-height: 1.05;
+  --text-display: 4rem;          /* 64px */
+  --text-display--line-height: 0.98;
+  --text-display-lg: 5.5rem;     /* 88px */
+  --text-display-lg--line-height: 0.95;
+  --text-display-xl: 8rem;       /* 128px — hero */
+  --text-display-xl--line-height: 0.9;
+
+  /* ── Spacing editorial — más generoso que default ──────────────── */
+  --spacing-section: 8rem;       /* separación entre secciones */
+  --spacing-section-tight: 5rem;
+  --spacing-block: 3rem;         /* separación entre bloques dentro de sección */
+
+  /* ── Radius — casi cero. Editorial = sin redondeos genéricos. ──── */
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+
+  /* ── Container width ───────────────────────────────────────────── */
+  --container-editorial: 78rem;  /* 1248px — generoso */
+  --container-prose: 42rem;      /* 672px — para texto largo */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Reset editorial ─────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-feature-settings: "ss01", "ss02"; /* Fraunces stylistic sets */
+    scroll-padding-top: 5rem; /* deja respirar a las anclas debajo del header sticky */
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  /* Cuerpo por defecto en cuerpo sans con tracking levemente abierto. */
+  p {
+    letter-spacing: 0.005em;
+  }
+
+  /* Headings usan display serif por default. */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Links: subrayado fino editorial, no azul de browser. */
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── prefers-reduced-motion: el Reveal no anima ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Utilidades editoriales custom ──────────────────────────────── */
+@utility section-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-muted);
+}
+
+@utility editorial-rule {
+  border-top: 1px solid var(--color-ash);
+}
+
+@utility link-editorial {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.6, 0.2, 1);
+  &:hover {
+    background-size: 0% 1px;
+  }
 }
